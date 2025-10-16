@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rencana Pembelajaran Mendalam SMK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-5xl mx-auto bg-white shadow-lg rounded-xl p-6">
+    <h1 class="text-2xl font-bold text-center mb-6">RENCANA PEMBELAJARAN MENDALAM (RPM)</h1>
+
+    <!-- 1. Identitas -->
+    <details open class="mb-6">
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">1. Identitas</summary>
+      <div class="grid grid-cols-2 gap-4 mt-4">
+        <div>
+          <label>Nama Sekolah</label>
+          <input id="sekolah" type="text" class="w-full border p-2 rounded" placeholder="Nama Sekolah">
+        </div>
+        <div>
+          <label>Konsentrasi Keahlian</label>
+          <select id="konsentrasi" class="w-full border p-2 rounded">
+            <option value="">-- Pilih --</option>
+            <option>Akuntansi</option>
+            <option>Manajemen Perkantoran</option>
+            <option>Desain Komunikasi Visual</option>
+            <option>Animasi</option>
+            <option>Produksi dan Siaran Program Televisi</option>
+          </select>
+        </div>
+        <div>
+          <label>Mata Pelajaran</label>
+          <input id="mapel" type="text" class="w-full border p-2 rounded" placeholder="Mata Pelajaran">
+        </div>
+        <div>
+          <label>Kelas/Semester</label>
+          <input id="kelas" type="text" class="w-full border p-2 rounded" placeholder="X / Ganjil">
+        </div>
+        <div>
+          <label>Alokasi Waktu</label>
+          <input id="alokasi" type="text" class="w-full border p-2 rounded" placeholder="2 JP x 45 Menit">
+        </div>
+        <div>
+          <label>Tahun Ajaran</label>
+          <input id="tahun" type="text" class="w-full border p-2 rounded" placeholder="2025/2026">
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. Identifikasi -->
+    <details class="mb-6">
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">2. Identifikasi</summary>
+      <div class="mt-4">
+        <label>Asesmen Awal</label>
+        <textarea id="asesmenAwal" class="w-full border p-2 rounded" rows="3"></textarea>
+      </div>
+      <div class="mt-4">
+        <p class="font-semibold mb-2">Dimensi Profil Lulusan:</p>
+        <div id="profil" class="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <label><input type="checkbox" value="Keimanan dan Ketakwaan terhadap Tuhan YME"> Keimanan dan Ketakwaan</label>
+          <label><input type="checkbox" value="Penalaran Kritis"> Penalaran Kritis</label>
+          <label><input type="checkbox" value="Kolaborasi"> Kolaborasi</label>
+          <label><input type="checkbox" value="Kesehatan"> Kesehatan</label>
+          <label><input type="checkbox" value="Kewargaan"> Kewargaan</label>
+          <label><input type="checkbox" value="Kreativitas"> Kreativitas</label>
+          <label><input type="checkbox" value="Kemandirian"> Kemandirian</label>
+          <label><input type="checkbox" value="Komunikasi"> Komunikasi</label>
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. Tujuan Pembelajaran -->
+    <details class="mb-6">
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">3. Tujuan Pembelajaran</summary>
+      <div class="mt-4" id="tujuanContainer">
+        <textarea class="w-full border p-2 rounded mb-2 tujuan" rows="2" placeholder="Tuliskan tujuan pembelajaran..."></textarea>
+      </div>
+      <button onclick="tambahTujuan()" class="bg-green-500 text-white px-3 py-1 rounded">+ Tambah Tujuan</button>
+    </details>
+
+    <!-- 4. Desain Pembelajaran -->
+    <details class="mb-6">
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">4. Desain Pembelajaran</summary>
+      <div class="grid grid-cols-2 gap-4 mt-4">
+        <textarea id="pedagogis" class="border p-2 rounded" placeholder="Praktik Pedagogis..."></textarea>
+        <textarea id="kemitraan" class="border p-2 rounded" placeholder="Kemitraan Pembelajaran..."></textarea>
+        <textarea id="lingkungan" class="border p-2 rounded" placeholder="Lingkungan Pembelajaran..."></textarea>
+        <textarea id="digital" class="border p-2 rounded" placeholder="Pemanfaatan Teknologi Digital..."></textarea>
+      </div>
+    </details>
+
+    <!-- 5. Pengalaman Belajar -->
+    <details class="mb-6">
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">5. Pengalaman Belajar</summary>
+      <div class="mt-4">
+        <label>Pendahuluan</label>
+        <textarea id="pendahuluan" class="w-full border p-2 rounded" rows="2"></textarea>
+      </div>
+
+      <div class="mt-4">
+        <label>Memahami</label>
+        <textarea id="memahami" class="w-full border p-2 rounded" rows="2"></textarea>
+        <div class="mt-2 flex gap-2 flex-wrap">
+          <label><input type="checkbox" value="Berkesadaran" class="prinsipMemahami"> Berkesadaran</label>
+          <label><input type="checkbox" value="Bermakna" class="prinsipMemahami"> Bermakna</label>
+          <label><input type="checkbox" value="Menggembirakan" class="prinsipMemahami"> Menggembirakan</label>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label>Mengaplikasikan</label>
+        <textarea id="mengaplikasikan" class="w-full border p-2 rounded" rows="2"></textarea>
+        <div class="mt-2 flex gap-2 flex-wrap">
+          <label><input type="checkbox" value="Berkesadaran" class="prinsipAplikasi"> Berkesadaran</label>
+          <label><input type="checkbox" value="Bermakna" class="prinsipAplikasi"> Bermakna</label>
+          <label><input type="checkbox" value="Menggembirakan" class="prinsipAplikasi"> Menggembirakan</label>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label>Merefleksi</label>
+        <textarea id="merefleksi" class="w-full border p-2 rounded" rows="2"></textarea>
+        <div class="mt-2 flex gap-2 flex-wrap">
+          <label><input type="checkbox" value="Berkesadaran" class="prinsipRefleksi"> Berkesadaran</label>
+          <label><input type="checkbox" value="Bermakna" class="prinsipRefleksi"> Bermakna</label>
+          <label><input type="checkbox" value="Menggembirakan" class="prinsipRefleksi"> Menggembirakan</label>
+        </div>
+      </div>
+    </details>
+
+    <!-- 6. Asesmen Pembelajaran -->
+    <details class="mb-6">
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">6. Asesmen Pembelajaran</summary>
+      <div class="mt-4 grid grid-cols-1 gap-4">
+        <textarea id="asLearning" class="border p-2 rounded" placeholder="Assessment as Learning..."></textarea>
+        <textarea id="forLearning" class="border p-2 rounded" placeholder="Assessment for Learning..."></textarea>
+        <textarea id="ofLearning" class="border p-2 rounded" placeholder="Assessment of Learning..."></textarea>
+      </div>
+    </details>
+
+    <!-- Tanda Tangan -->
+    <details open>
+      <summary class="font-semibold text-lg bg-blue-100 px-4 py-2 rounded cursor-pointer">Tanda Tangan</summary>
+      <div class="grid grid-cols-2 gap-4 mt-4">
+        <div>
+          <label>Tempat dan Tanggal</label>
+          <input id="tanggal" type="text" class="w-full border p-2 rounded" placeholder="Surabaya, 16 Oktober 2025">
+        </div>
+        <div>
+          <label>Nama Kepala Sekolah</label>
+          <input id="kepala" type="text" class="w-full border p-2 rounded" placeholder="Nama Kepala Sekolah">
+        </div>
+        <div>
+          <label>Nama Guru Mapel</label>
+          <input id="guru" type="text" class="w-full border p-2 rounded" placeholder="Nama Guru">
+        </div>
+      </div>
+    </details>
+
+    <div class="flex justify-center mt-8 gap-4">
+      <button onclick="generatePDF()" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan PDF</button>
+      <button onclick="location.reload()" class="bg-gray-500 text-white px-4 py-2 rounded">Reset</button>
+    </div>
+  </div>
+
+<script>
+function tambahTujuan() {
+  const container = document.getElementById("tujuanContainer");
+  const textarea = document.createElement("textarea");
+  textarea.className = "w-full border p-2 rounded mb-2 tujuan";
+  textarea.rows = 2;
+  textarea.placeholder = "Tuliskan tujuan pembelajaran...";
+  container.appendChild(textarea);
+}
+
+async function generatePDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const margin = 15;
+  const pageHeight = doc.internal.pageSize.height;
+  let y = 20;
+
+  // Fungsi untuk memeriksa tinggi halaman
+  function checkPageHeight(extra = 10) {
+    if (y + extra > pageHeight - 15) {
+      doc.addPage();
+      y = 20;
+    }
+  }
+
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("RENCANA PELAKSANAAN PEMBELAJARAN (RPP)", 105, y, { align: "center" });
+  y += 10;
+
+  doc.setFontSize(11);
+  doc.setFont("helvetica", "normal");
+
+  // ============ 1. IDENTITAS ============
+  const dataIdentitas = [
+    ["Satuan Pendidikan", document.getElementById("sekolah").value],
+    ["Konsentrasi Keahlian", document.getElementById("konsentrasi").value],
+    ["Mata Pelajaran", document.getElementById("mapel").value],
+    ["Kelas/Semester", document.getElementById("kelas").value],
+    ["Alokasi Waktu", document.getElementById("alokasi").value],
+    ["Tahun Ajaran", document.getElementById("tahun").value]
+  ];
+
+  const cellW1 = 55;
+  const cellW2 = 120;
+  const cellH = 8;
+
+  dataIdentitas.forEach(row => {
+    checkPageHeight(cellH + 5);
+    doc.rect(margin, y, cellW1, cellH);
+    doc.rect(margin + cellW1, y, cellW2, cellH);
+    doc.text(row[0], margin + 2, y + 5);
+    doc.text(row[1] || "-", margin + cellW1 + 2, y + 5);
+    y += cellH;
+  });
+
+  // ============ 2. IDENTIFIKASI ============
+  y += 4;
+  checkPageHeight(15);
+  doc.setFillColor(0, 0, 0);
+  doc.rect(margin, y, cellW1 + cellW2, 8, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.text("Identifikasi", margin + 2, y + 5);
+  doc.setTextColor(0, 0, 0);
+  y += 10;
+
+  // Asesmen Awal
+  const asesmenAwal = doc.splitTextToSize(document.getElementById("asesmenAwal").value, cellW2 - 4);
+  const tinggiA = asesmenAwal.length * 5 + 6;
+  checkPageHeight(tinggiA + 10);
+  doc.rect(margin, y, cellW1, tinggiA);
+  doc.text("Asesmen Awal", margin + 2, y + 6);
+  doc.rect(margin + cellW1, y, cellW2, tinggiA);
+  doc.text(asesmenAwal, margin + cellW1 + 2, y + 6);
+  y += tinggiA;
+
+  // Profil Lulusan
+  const profil = Array.from(document.querySelectorAll('#profil input:checked')).map(cb => cb.value).join(", ");
+  const profilText = doc.splitTextToSize(profil || "-", cellW2 - 4);
+  const tinggiP = profilText.length * 5 + 6;
+  checkPageHeight(tinggiP + 10);
+  doc.rect(margin, y, cellW1, tinggiP);
+  doc.text("Dimensi Profil Lulusan", margin + 2, y + 6);
+  doc.rect(margin + cellW1, y, cellW2, tinggiP);
+  doc.text(profilText, margin + cellW1 + 2, y + 6);
+  y += tinggiP + 5;
+
+  // ============ 3. TUJUAN ============
+  checkPageHeight(20);
+  doc.setFillColor(0, 0, 0);
+  doc.rect(margin, y, cellW1 + cellW2, 8, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.text("Tujuan Pembelajaran", margin + 2, y + 5);
+  doc.setTextColor(0, 0, 0);
+  y += 10;
+
+  const tujuanList = Array.from(document.querySelectorAll(".tujuan")).map(t => t.value).filter(v => v.trim() !== "");
+  const tujuanText = tujuanList.map((t, i) => `${i + 1}. ${t}`).join("\n");
+  const tujuanSplit = doc.splitTextToSize(tujuanText || "-", 175);
+  const tujuanH = tujuanSplit.length * 5 + 6;
+  checkPageHeight(tujuanH + 10);
+  doc.rect(margin, y, cellW1 + cellW2, tujuanH);
+  doc.text(tujuanSplit, margin + 2, y + 6);
+  y += tujuanH + 6;
+
+  // ============ 4. DESAIN ============
+  checkPageHeight(20);
+  doc.setFillColor(0, 0, 0);
+  doc.rect(margin, y, cellW1 + cellW2, 8, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.text("Desain Pembelajaran", margin + 2, y + 5);
+  doc.setTextColor(0, 0, 0);
+  y += 10;
+
+  const desainData = [
+    ["Praktik Pedagogis", document.getElementById("pedagogis").value],
+    ["Kemitraan Pembelajaran", document.getElementById("kemitraan").value],
+    ["Lingkungan Pembelajaran", document.getElementById("lingkungan").value],
+    ["Pemanfaatan Teknologi Digital", document.getElementById("digital").value],
+  ];
+
+  desainData.forEach(row => {
+    const teks = doc.splitTextToSize(row[1] || "-", cellW2 - 4);
+    const tinggi = teks.length * 5 + 6;
+    checkPageHeight(tinggi + 10);
+    doc.rect(margin, y, cellW1, tinggi);
+    doc.text(row[0], margin + 2, y + 6);
+    doc.rect(margin + cellW1, y, cellW2, tinggi);
+    doc.text(teks, margin + cellW1 + 2, y + 6);
+    y += tinggi;
+  });
+
+  // ===================== 5. PENGALAMAN BELAJAR =====================
+y += 6;
+doc.setFillColor(0, 0, 0);
+doc.rect(margin, y, cellW1 + cellW2, 8, "F");
+doc.setTextColor(255, 255, 255);
+doc.text("Pengalaman Belajar", margin + 2, y + 5);
+doc.setTextColor(0, 0, 0);
+y += 10;
+
+// Ambil nilai prinsip untuk tiap bagian
+const prinsipMemahami = Array.from(document.querySelectorAll(".prinsipMemahami:checked")).map(cb => cb.value).join(", ");
+const prinsipAplikasi = Array.from(document.querySelectorAll(".prinsipAplikasi:checked")).map(cb => cb.value).join(", ");
+const prinsipRefleksi = Array.from(document.querySelectorAll(".prinsipRefleksi:checked")).map(cb => cb.value).join(", ");
+
+const pengalaman = [
+  ["Pendahuluan", document.getElementById("pendahuluan").value, ""],
+  ["Memahami", document.getElementById("memahami").value, prinsipMemahami],
+  ["Mengaplikasikan", document.getElementById("mengaplikasikan").value, prinsipAplikasi],
+  ["Merefleksi", document.getElementById("merefleksi").value, prinsipRefleksi],
+];
+
+pengalaman.forEach(row => {
+  // Gabungkan teks utama + prinsip (kalau ada)
+  let combinedText = row[1] || "-";
+  if (row[2]) {
+    combinedText += `\nPrinsip: ${row[2]}`;
+  }
+  
+  const teks = doc.splitTextToSize(combinedText, cellW2 - 4);
+  const tinggi = Math.max(10, teks.length * 5 + 2);
+
+  // Gambar tabel
+  doc.rect(margin, y, cellW1, tinggi);
+  doc.text(row[0], margin + 2, y + 6);
+  doc.rect(margin + cellW1, y, cellW2, tinggi);
+  doc.text(teks, margin + cellW1 + 2, y + 6);
+
+  y += tinggi;
+});
+
+
+  // ============ 6. ASESMEN ============
+  checkPageHeight(15);
+  doc.setFillColor(0, 0, 0);
+  doc.rect(margin, y, cellW1 + cellW2, 8, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.text("Asesmen Pembelajaran", margin + 2, y + 5);
+  doc.setTextColor(0, 0, 0);
+  y += 10;
+
+  const asesmen = [
+    ["Assessment as Learning", document.getElementById("asLearning").value],
+    ["Assessment for Learning", document.getElementById("forLearning").value],
+    ["Assessment of Learning", document.getElementById("ofLearning").value],
+  ];
+
+  asesmen.forEach(row => {
+    const teks = doc.splitTextToSize(row[1] || "-", cellW2 - 4);
+    const tinggi = teks.length * 5 + 6;
+    checkPageHeight(tinggi + 10);
+    doc.rect(margin, y, cellW1, tinggi);
+    doc.text(row[0], margin + 2, y + 6);
+    doc.rect(margin + cellW1, y, cellW2, tinggi);
+    doc.text(teks, margin + cellW1 + 2, y + 6);
+    y += tinggi;
+  });
+
+  // ============ 7. TANDA TANGAN ============
+  checkPageHeight(40);
+  y += 12;
+  const tanggal = document.getElementById("tanggal").value;
+  const kepala = document.getElementById("kepala").value;
+  const guru = document.getElementById("guru").value;
+  const sekolah = document.getElementById("sekolah").value;
+
+  doc.text("Mengetahui,", margin, y);
+  doc.text(`Kepala ${sekolah}`, margin, y + 6);
+  doc.text(tanggal, 140, y);
+  doc.text("Guru Mata Pelajaran", 140, y + 6);
+  y += 25;
+  doc.text(kepala || "(...........................)", margin, y);
+  doc.text(guru || "(...........................)", 140, y);
+
+  doc.save(`RPP_${document.getElementById("mapel").value || "Dokumen"}.pdf`);
+}
+</script>
+
+
+</body>
+</html>
